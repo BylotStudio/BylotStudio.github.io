@@ -3,474 +3,651 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>bylot. | Moderne Webseiten für Unternehmen</title>
-    <meta name="description" content="bylot erstellt moderne, schnelle und verkaufsstarke Webseiten für Cafés, Restaurants, Dienstleister und Unternehmen in Berlin & ganz Deutschland.">
+    <title>bylot studio — Digitales Webdesign für Unternehmen</title>
     <style>
-        /* === GRUNDLAGEN & FARBEN (DARK TECH DESIGN) === */
         :root {
-            --bg-dark: #06070b;
-            --bg-card: rgba(16, 18, 27, 0.75);
-            --bg-card-hover: rgba(24, 27, 40, 0.95);
-            --border-color: rgba(255, 255, 255, 0.08);
-            --border-highlight: rgba(139, 92, 246, 0.5);
-            --accent-blue: #3b82f6;
-            --accent-purple: #8b5cf6;
-            --gradient-main: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
-            --text-white: #f8fafc;
-            --text-gray: #94a3b8;
+            --bg: #030305;
+            --surface: #0a0a0f;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 255, 255, 0.22);
+            --text: #ffffff;
+            --text-muted: #8e929f;
+            --gradient: linear-gradient(135deg, #ffffff 0%, #a5b4fc 50%, #c084fc 100%);
+            --btn-grad: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         html {
             scroll-behavior: smooth;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-white);
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
         }
 
         body {
             overflow-x: hidden;
-            line-height: 1.6;
-            background-image: 
-                radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.14), transparent 35%),
-                radial-gradient(circle at 85% 25%, rgba(139, 92, 246, 0.14), transparent 35%);
+            line-height: 1.55;
+            background-color: var(--bg);
         }
 
-        a {
-            text-decoration: none;
-            color: inherit;
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-size: 55px 55px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse at 50% 20%, black 25%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at 50% 20%, black 25%, transparent 80%);
+        }
+
+        .aurora {
+            position: fixed;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, rgba(168, 85, 247, 0.08) 45%, transparent 70%);
+            filter: blur(70px);
+            z-index: -1;
+            pointer-events: none;
+            animation: pulseGlow 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: translateX(-50%) scale(1); opacity: 0.8; }
+            100% { transform: translateX(-45%) scale(1.15); opacity: 1; }
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #6366f1, #ec4899);
+            z-index: 9999;
+            transition: width 0.08s linear;
         }
 
         .container {
-            max-width: 1160px;
+            max-width: 1200px;
             margin: 0 auto;
             padding: 0 24px;
         }
 
-        /* === NAVIGATION === */
+        a { text-decoration: none; color: inherit; }
+
+        /* Sichere Scroll-Animationen */
+        .js-ready .reveal {
+            opacity: 0;
+            transform: translateY(45px) scale(0.97);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .js-ready .reveal.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+
+        /* Navigation */
         header {
             position: fixed;
-            top: 0;
+            top: 18px;
+            left: 0;
             width: 100%;
             z-index: 1000;
-            background: rgba(6, 7, 11, 0.8);
-            backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--border-color);
+            padding: 0 16px;
         }
 
-        .nav-bar {
+        .nav-pill {
+            max-width: 1050px;
+            margin: 0 auto;
+            height: 64px;
+            background: rgba(10, 10, 16, 0.72);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: 0 24px;
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
-            height: 76px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
         }
 
-        .logo {
-            font-size: 1.7rem;
+        .brand {
+            font-size: 1.35rem;
             font-weight: 800;
-            letter-spacing: -1px;
-            display: flex;
-            align-items: center;
-        }
-
-        .logo span {
-            background: var(--gradient-main);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 32px;
-            align-items: center;
-        }
-
-        .nav-links a {
-            font-size: 0.95rem;
-            color: var(--text-gray);
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: var(--text-white);
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 24px;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-            border: none;
-        }
-
-        .btn-primary {
-            background: var(--gradient-main);
-            color: #fff !important;
-            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.35);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 28px rgba(139, 92, 246, 0.55);
-        }
-
-        .btn-outline {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-color);
-            color: var(--text-white);
-        }
-
-        .btn-outline:hover {
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            color: white;
-            font-size: 1.6rem;
-            cursor: pointer;
-        }
-
-        /* === HERO BEREICH (START) === */
-        .hero {
-            padding: 160px 0 100px;
-            text-align: center;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 6px 16px;
-            border-radius: 50px;
-            background: rgba(139, 92, 246, 0.12);
-            border: 1px solid rgba(139, 92, 246, 0.3);
-            color: #c4b5fd;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 24px;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.4rem, 5.5vw, 4.2rem);
-            font-weight: 800;
-            line-height: 1.12;
-            letter-spacing: -1.5px;
-            max-width: 850px;
-            margin: 0 auto 24px;
-        }
-
-        .gradient-text {
-            background: var(--gradient-main);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            font-size: 1.15rem;
-            color: var(--text-gray);
-            max-width: 620px;
-            margin: 0 auto 40px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .trust-bar {
-            margin-top: 56px;
-            display: flex;
-            justify-content: center;
-            gap: 32px;
-            flex-wrap: wrap;
-            color: var(--text-gray);
-            font-size: 0.9rem;
-        }
-
-        .trust-item {
+            letter-spacing: -0.05em;
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
-        .trust-check {
-            color: #4ade80;
-            font-weight: bold;
+        .brand-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #818cf8;
+            box-shadow: 0 0 12px #818cf8;
         }
 
-        /* === SEKTIONEN ALLGEMEIN === */
-        section {
-            padding: 90px 0;
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            align-items: center;
         }
 
-        .section-header {
+        .nav-menu a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: color 0.25s;
+        }
+
+        .nav-menu a:hover { color: #fff; }
+
+        .btn-glow {
+            background: #ffffff;
+            color: #000000 !important;
+            padding: 10px 22px;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: transform 0.25s, box-shadow 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 13px 26px;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--border-hover);
+        }
+
+        .burger {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 180px 0 90px;
             text-align: center;
-            margin-bottom: 60px;
         }
 
-        .section-header h2 {
-            font-size: clamp(1.9rem, 4vw, 2.7rem);
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 18px;
+            border-radius: 100px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulseGreen 2s infinite;
+        }
+
+        @keyframes pulseGreen {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 6.5vw, 5.2rem);
             font-weight: 800;
-            letter-spacing: -0.8px;
-            margin-bottom: 14px;
+            letter-spacing: -0.045em;
+            line-height: 1.05;
+            max-width: 950px;
+            margin: 0 auto 28px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .section-header p {
-            color: var(--text-gray);
-            max-width: 560px;
-            margin: 0 auto;
+        .hero p {
+            font-size: clamp(1.05rem, 2vw, 1.25rem);
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 42px;
         }
 
-        /* === VORTEILE GRID === */
-        .grid-3 {
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-actions .btn-glow {
+            padding: 15px 32px;
+            font-size: 0.95rem;
+        }
+
+        .metrics {
+            margin-top: 75px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            max-width: 780px;
+            margin-left: auto;
+            margin-right: auto;
+            border-top: 1px solid var(--border);
+            padding-top: 36px;
+            gap: 16px;
+        }
+
+        .metric-val {
+            font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+        }
+
+        .metric-label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 4px;
+        }
+
+        /* Marquee Laufband */
+        .marquee-wrap {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.015);
+            padding: 18px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            display: flex;
+        }
+
+        .marquee-track {
+            display: flex;
+            animation: marqueeScroll 25s linear infinite;
+        }
+
+        .marquee-item {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #64748b;
+            margin: 0 32px;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .marquee-item::after {
+            content: "✦";
+            color: #6366f1;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        section { padding: 110px 0; }
+
+        .eyebrow {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: #818cf8;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .sec-head {
+            margin-bottom: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .sec-head h2 {
+            font-size: clamp(2rem, 4.5vw, 3.2rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            max-width: 600px;
+        }
+
+        .sec-head p {
+            color: var(--text-muted);
+            max-width: 420px;
+            font-size: 1rem;
+        }
+
+        /* Portfolio Karten */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+        }
+
+        .work-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s, box-shadow 0.4s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .work-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(129, 140, 248, 0.45);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .work-img-wrap {
+            position: relative;
+            height: 260px;
+            overflow: hidden;
+        }
+
+        .work-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .work-card:hover .work-img-wrap img {
+            transform: scale(1.07);
+        }
+
+        .work-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(5, 5, 10, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .live-pill {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            background: #ffffff;
+            color: #000;
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .work-body {
+            padding: 28px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .work-body h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .work-body p {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            margin-bottom: 20px;
+        }
+
+        .work-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .work-tags span {
+            font-size: 0.75rem;
+            color: #a1a1aa;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        /* Bento Grid */
+        .bento {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 22px;
+        }
+
+        .bento-card {
+            background: linear-gradient(180deg, rgba(20, 20, 30, 0.7) 0%, rgba(10, 10, 16, 0.9) 100%);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 36px;
+            transition: border-color 0.3s;
+        }
+
+        .bento-card:hover { border-color: var(--border-hover); }
+
+        .span-7 { grid-column: span 7; }
+        .span-5 { grid-column: span 5; }
+        .span-6 { grid-column: span 6; }
+
+        .svg-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            color: #818cf8;
+        }
+
+        .bento-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .bento-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .google-mock {
+            margin-top: 26px;
+            background: #060609;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+        }
+
+        .g-bar {
+            font-size: 0.78rem;
+            color: #94a3b8;
+            background: rgba(255,255,255,0.04);
+            padding: 8px 14px;
+            border-radius: 100px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .g-result {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 6px;
+        }
+
+        .stars { color: #fbbf24; font-size: 0.85rem; }
+
+        /* Preise */
+        .price-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 24px;
         }
 
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 32px;
-            transition: transform 0.25s, border-color 0.25s, background 0.25s;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(139, 92, 246, 0.35);
-            background: var(--bg-card-hover);
-        }
-
-        .icon-box {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            background: rgba(59, 130, 246, 0.12);
-            border: 1px solid rgba(59, 130, 246, 0.25);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            margin-bottom: 20px;
-        }
-
-        .card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 12px;
-        }
-
-        .card p {
-            color: var(--text-gray);
-            font-size: 0.95rem;
-        }
-
-        /* === PORTFOLIO / BEISPIELE === */
-        .mockup-preview {
-            height: 190px;
-            border-radius: 12px;
-            margin-bottom: 22px;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .mockup-cafe {
-            background: linear-gradient(135deg, #2b1b12, #4a2c18);
-        }
-
-        .mockup-barber {
-            background: linear-gradient(135deg, #111827, #1f2937);
-        }
-
-        .mockup-resto {
-            background: linear-gradient(135deg, #0f2922, #1b4332);
-        }
-
-        .browser-dots {
-            display: flex;
-            gap: 6px;
-        }
-
-        .browser-dots span {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-        }
-
-        .mockup-title {
-            font-weight: 700;
-            font-size: 1.3rem;
-            letter-spacing: -0.5px;
-        }
-
-        .tag {
-            display: inline-block;
-            font-size: 0.75rem;
-            padding: 4px 10px;
-            border-radius: 6px;
-            background: rgba(255, 255, 255, 0.08);
-            color: #cbd5e1;
-            margin-bottom: 10px;
-        }
-
-        /* === ABLAUF (3 SCHRITTE) === */
-        .step-number {
-            font-size: 2.5rem;
-            font-weight: 900;
-            background: var(--gradient-main);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 12px;
-            line-height: 1;
-        }
-
-        /* === PREISE === */
-        .pricing-card {
+        .price-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            padding: 38px 32px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             position: relative;
         }
 
-        .pricing-card.popular {
-            border: 1px solid var(--border-highlight);
-            box-shadow: 0 0 40px rgba(139, 92, 246, 0.15);
+        .price-box.featured {
+            background: linear-gradient(180deg, rgba(99, 102, 241, 0.14) 0%, rgba(10, 10, 16, 0.95) 100%);
+            border: 1px solid rgba(129, 140, 248, 0.5);
+            box-shadow: 0 25px 60px rgba(99, 102, 241, 0.15);
         }
 
-        .popular-badge {
+        .feat-tag {
             position: absolute;
             top: -13px;
-            right: 24px;
-            background: var(--gradient-main);
-            color: white;
-            font-size: 0.75rem;
+            left: 32px;
+            background: var(--btn-grad);
+            padding: 5px 14px;
+            border-radius: 100px;
+            font-size: 0.72rem;
             font-weight: 700;
-            padding: 4px 12px;
-            border-radius: 20px;
+            text-transform: uppercase;
         }
 
-        .price {
-            font-size: 2.8rem;
+        .price-amount {
+            font-size: 3.1rem;
             font-weight: 800;
-            margin: 18px 0 6px;
+            letter-spacing: -0.04em;
+            margin: 20px 0 6px;
         }
 
-        .price span {
-            font-size: 1rem;
-            color: var(--text-gray);
+        .price-amount small {
+            font-size: 0.95rem;
+            color: var(--text-muted);
             font-weight: 400;
         }
 
-        .feature-list {
+        .check-list {
             list-style: none;
-            margin: 24px 0 32px;
+            margin: 28px 0 34px;
+            border-top: 1px solid var(--border);
+            padding-top: 24px;
         }
 
-        .feature-list li {
-            margin-bottom: 12px;
-            font-size: 0.95rem;
-            color: #cbd5e1;
+        .check-list li {
             display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .feature-list li::before {
-            content: "✓";
-            color: #8b5cf6;
-            font-weight: bold;
-        }
-
-        /* === FAQ === */
-        .faq-box {
-            max-width: 760px;
-            margin: 0 auto;
-        }
-
-        .faq-item {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
+            align-items: flex-start;
+            gap: 12px;
             margin-bottom: 14px;
-            overflow: hidden;
+            font-size: 0.93rem;
+            color: #d4d4d8;
         }
 
-        .faq-question {
-            width: 100%;
-            text-align: left;
-            padding: 20px 24px;
-            background: none;
-            border: none;
-            color: var(--text-white);
-            font-size: 1.05rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .check-list svg {
+            flex-shrink: 0;
+            color: #818cf8;
+            margin-top: 3px;
         }
 
-        .faq-answer {
-            max-height: 0;
-            overflow: hidden;
-            padding: 0 24px;
-            color: var(--text-gray);
-            font-size: 0.95rem;
-            transition: max-height 0.3s ease, padding 0.3s ease;
-        }
-
-        .faq-item.active .faq-answer {
-            max-height: 250px;
-            padding: 0 24px 20px;
-        }
-
-        /* === KONTAKT CTA === */
-        .cta-box {
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(139, 92, 246, 0.16));
-            border: 1px solid rgba(139, 92, 246, 0.35);
-            border-radius: 24px;
-            padding: 64px 32px;
+        /* CTA */
+        .cta-banner {
+            background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.28), rgba(15, 15, 24, 0.95) 65%);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 32px;
+            padding: 80px 32px;
             text-align: center;
         }
 
-        .cta-box h2 {
-            font-size: clamp(1.8rem, 4vw, 2.6rem);
-            margin-bottom: 16px;
+        .cta-banner h2 {
+            font-size: clamp(2rem, 4.5vw, 3.4rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin-bottom: 18px;
         }
 
-        .cta-box p {
-            color: var(--text-gray);
-            max-width: 540px;
-            margin: 0 auto 32px;
+        .cta-banner p {
+            color: var(--text-muted);
+            max-width: 520px;
+            margin: 0 auto 36px;
+            font-size: 1.05rem;
         }
 
-        /* === FOOTER === */
         footer {
-            border-top: 1px solid var(--border-color);
+            border-top: 1px solid var(--border);
             padding: 48px 0;
-            margin-top: 60px;
-            color: var(--text-gray);
-            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-size: 0.88rem;
         }
 
-        .footer-inner {
+        .foot-flex {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -478,399 +655,303 @@
             gap: 20px;
         }
 
-        .footer-links {
-            display: flex;
-            gap: 24px;
-        }
-
-        .footer-links a:hover {
-            color: var(--text-white);
-        }
-
-        /* === RECHTLICHE POPUPS (IMPRESSUM / DATENSCHUTZ) === */
-        .modal {
+        /* Live-Website Viewer */
+        .demo-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.8);
-            z-index: 2000;
+            z-index: 5000;
+            background: #050507;
+            flex-direction: column;
+        }
+
+        .demo-overlay.open { display: flex; }
+
+        .demo-topbar {
+            height: 62px;
+            background: #0d0d14;
+            border-bottom: 1px solid var(--border);
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .demo-back {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .demo-url {
+            background: #050508;
+            border: 1px solid var(--border);
+            padding: 6px 18px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        .device-switch { display: flex; gap: 6px; }
+
+        .dev-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: #94a3b8;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .dev-btn.active {
+            background: #fff;
+            color: #000;
+            font-weight: 700;
+        }
+
+        .demo-stage {
+            flex: 1;
+            overflow-y: auto;
+            background: #121218;
+            display: flex;
+            justify-content: center;
+        }
+
+        .demo-viewport {
+            width: 100%;
+            min-height: 100%;
+            background: #fff;
+            transition: max-width 0.35s ease;
+            overflow-x: hidden;
+        }
+
+        .demo-viewport.mobile-mode {
+            max-width: 390px;
+            margin: 24px auto;
+            border-radius: 36px;
+            border: 8px solid #27272a;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+        }
+
+        /* Rechtliches Modal */
+        .legal-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 6000;
             align-items: center;
             justify-content: center;
             padding: 20px;
         }
 
-        .modal-content {
-            background: #10121b;
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            max-width: 600px;
+        .legal-box {
+            background: #0f0f17;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            max-width: 560px;
             width: 100%;
             padding: 32px;
-            max-height: 80vh;
-            overflow-y: auto;
         }
 
-        .close-modal {
-            float: right;
-            background: none;
-            border: none;
-            color: white;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        /* === HANDY OPTIMIERUNG === */
-        @media (max-width: 768px) {
-            .nav-links {
+        @media (max-width: 900px) {
+            .span-7, .span-5, .span-6 { grid-column: span 12; }
+            .nav-menu {
                 display: none;
                 position: absolute;
                 top: 76px;
-                left: 0;
-                width: 100%;
-                background: #0b0d14;
+                left: 16px;
+                right: 16px;
+                background: #0d0d15;
+                border: 1px solid var(--border);
+                border-radius: 24px;
                 flex-direction: column;
                 padding: 24px;
-                border-bottom: 1px solid var(--border-color);
             }
-            .nav-links.open {
-                display: flex;
-            }
-            .mobile-menu-btn {
-                display: block;
-            }
-            .hero {
-                padding: 130px 0 70px;
-            }
+            .nav-menu.open { display: flex; }
+            .burger { display: block; }
+            .device-switch, .demo-url { display: none; }
         }
     </style>
 </head>
 <body>
 
-    <!-- NAVIGATION -->
+    <div class="scroll-progress" id="scrollBar"></div>
+    <div class="bg-grid"></div>
+    <div class="aurora"></div>
+
     <header>
-        <div class="container nav-bar">
-            <a href="#" class="logo">bylot<span>.</span></a>
-            <nav class="nav-links" id="navLinks">
-                <a href="#vorteile">Vorteile</a>
-                <a href="#beispiele">Projekte</a>
-                <a href="#ablauf">Ablauf</a>
-                <a href="#preise">Preise</a>
-                <a href="#kontakt" class="btn btn-primary">Kostenloser Entwurf</a>
+        <div class="nav-pill">
+            <a href="#" class="brand">
+                bylot<span class="brand-dot"></span>
+            </a>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#work" onclick="closeNav()">Live-Projekte</a>
+                <a href="#vorteile" onclick="closeNav()">Warum bylot</a>
+                <a href="#preise" onclick="closeNav()">Preise</a>
+                <a href="#kontakt" class="btn-glow" onclick="closeNav()">Projekt starten ↗</a>
             </nav>
-            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <button class="burger" onclick="toggleNav()" aria-label="Menü">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+            </button>
         </div>
     </header>
 
-    <!-- STARTBEREICH / HERO -->
     <section class="hero">
         <div class="container">
-            <div class="badge">🚀 Webdesign-Agentur aus Berlin</div>
-            <h1>Webseiten, die aus Besuchern <span class="gradient-text">zahlende Kunden</span> machen.</h1>
-            <p>Wir erstellen moderne, blitzschnelle Webseiten für Cafés, Restaurants, Friseure und lokale Unternehmen – zum fairen Festpreis und in nur 7 Tagen startklar.</p>
+            <div class="status-pill reveal">
+                <span class="pulse-dot"></span> Webdesign Studio Berlin — Freie Kapazität für diesen Monat
+            </div>
+            <h1 class="reveal delay-1">Digitale Flaggschiffe für lokale Unternehmen.</h1>
+            <p class="reveal delay-2">Wir verwandeln veraltete Online-Auftritte von Cafés, Studios und Restaurants in verkaufsstarke Premium-Webseiten – schlüsselfertig in 7 Tagen.</p>
             
-            <div class="hero-buttons">
-                <a href="#kontakt" class="btn btn-primary">Jetzt kostenlosen Entwurf anfragen</a>
-                <a href="#preise" class="btn btn-outline">Preise ansehen</a>
+            <div class="hero-actions reveal delay-3">
+                <a href="#work" class="btn-glow">3 Live-Beispiele ansehen</a>
+                <a href="#preise" class="btn-glass">Festpreise entdecken</a>
             </div>
 
-            <div class="trust-bar">
-                <div class="trust-item"><span class="trust-check">✓</span> Fertig in 7 Tagen</div>
-                <div class="trust-item"><span class="trust-check">✓</span> 100 % Handy-optimiert</div>
-                <div class="trust-item"><span class="trust-check">✓</span> DSGVO-konform & Rechtssicher</div>
+            <div class="metrics reveal delay-3">
+                <div>
+                    <div class="metric-val">7 Tage</div>
+                    <div class="metric-label">Bis zum Livegang</div>
+                </div>
+                <div>
+                    <div class="metric-val">99/100</div>
+                    <div class="metric-label">Speed-Performance</div>
+                </div>
+                <div>
+                    <div class="metric-val">100%</div>
+                    <div class="metric-label">Handy-Optimiert</div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- WARUM BYLOT / VORTEILE -->
+    <div class="marquee-wrap">
+        <div class="marquee-track">
+            <div class="marquee-item">CAFÉS & RÖSTEREIEN</div>
+            <div class="marquee-item">BARBERSHOPS & SALONS</div>
+            <div class="marquee-item">RESTAURANTS & BARS</div>
+            <div class="marquee-item">PRAXEN & KANZLEIEN</div>
+            <div class="marquee-item">LOKALER EINZELHANDEL</div>
+            <div class="marquee-item">HANDWERK & STUDIOS</div>
+            <div class="marquee-item">CAFÉS & RÖSTEREIEN</div>
+            <div class="marquee-item">BARBERSHOPS & SALONS</div>
+            <div class="marquee-item">RESTAURANTS & BARS</div>
+            <div class="marquee-item">PRAXEN & KANZLEIEN</div>
+            <div class="marquee-item">LOKALER EINZELHANDEL</div>
+            <div class="marquee-item">HANDWERK & STUDIOS</div>
+        </div>
+    </div>
+
+    <section id="work">
+        <div class="container">
+            <div class="sec-head reveal">
+                <div>
+                    <span class="eyebrow">Interaktive Konzepte</span>
+                    <h2>Klicken & live testen.</h2>
+                </div>
+                <p>Tippen Sie auf eines unserer 3 Branchen-Beispiele, um die komplette fertige Kunden-Website live durchzuscrollen.</p>
+            </div>
+
+            <div class="portfolio-grid">
+                <div class="work-card reveal" onclick="openDemo('cafe')">
+                    <div class="work-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80" alt="Café Design Berlin">
+                        <span class="work-badge">Gastronomie & Café</span>
+                        <span class="live-pill">Live-Website öffnen ↗</span>
+                    </div>
+                    <div class="work-body">
+                        <div>
+                            <h3>KRAFTWERK COFFEE</h3>
+                            <p>Specialty-Café in Berlin-Mitte mit interaktiver Getränke- & Brunchkarte, Standort-Integration und warmem Editorial-Look.</p>
+                        </div>
+                        <div class="work-tags">
+                            <span>Digitale Speisekarte</span>
+                            <span>Google Maps</span>
+                            <span>Mobile First</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="work-card reveal delay-1" onclick="openDemo('barber')">
+                    <div class="work-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=80" alt="Barbershop Website">
+                        <span class="work-badge">Beauty & Grooming</span>
+                        <span class="live-pill">Live-Website öffnen ↗</span>
+                    </div>
+                    <div class="work-body">
+                        <div>
+                            <h3>VANCE BARBER STUDIO</h3>
+                            <p>Exklusives Schwarz-Gold-Konzept mit transparenter Preisliste, Direkt-Terminbuchung und markantem Markenauftritt.</p>
+                        </div>
+                        <div class="work-tags">
+                            <span>Online-Termin</span>
+                            <span>Preisliste</span>
+                            <span>Luxury Dark</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="work-card reveal delay-2" onclick="openDemo('resto')">
+                    <div class="work-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Restaurant Website">
+                        <span class="work-badge">Fine Dining & Lokal</span>
+                        <span class="live-pill">Live-Website öffnen ↗</span>
+                    </div>
+                    <div class="work-body">
+                        <div>
+                            <h3>OSTERIA NERO</h3>
+                            <p>Italienisches Abendrestaurant mit direkter Tischreservierung ohne Provisionsgebühren, Abendkarte und Ambiente-Galerie.</p>
+                        </div>
+                        <div class="work-tags">
+                            <span>Tischreservierung</span>
+                            <span>Dinner-Menü</span>
+                            <span>0% Provision</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section id="vorteile">
         <div class="container">
-            <div class="section-header">
-                <h2>Warum lokale Läden Kunden verlieren</h2>
-                <p>Über 80 % aller Kunden suchen heute zuerst auf dem Smartphone nach Cafés, Läden und Dienstleistern in ihrer Nähe.</p>
+            <div class="sec-head reveal">
+                <div>
+                    <span class="eyebrow">Der bylot Standard</span>
+                    <h2>Gebaut für mehr Umsatz vor Ort.</h2>
+                </div>
+                <p>Schönes Design allein reicht nicht. Jede Seite wird psychologisch so aufgebaut, dass Besucher reservieren, anrufen oder vorbeikommen.</p>
             </div>
 
-            <div class="grid-3">
-                <div class="card">
-                    <div class="icon-box">📱</div>
-                    <h3>Perfekt auf jedem Smartphone</h3>
-                    <p>Ihre Speisekarte, Preisliste oder Öffnungszeiten sehen auf jedem iPhone und Android-Handy gestochen scharf und edel aus.</p>
-                </div>
-                <div class="card">
-                    <div class="icon-box">🔍</div>
-                    <h3>Besser bei Google gefunden</h3>
-                    <p>Wir strukturieren Ihre neue Website so, dass Kunden in Berlin und Umgebung Ihr Geschäft schneller über Google finden.</p>
-                </div>
-                <div class="card">
-                    <div class="icon-box">⚡</div>
-                    <h3>Null Technik-Stress für Sie</h3>
-                    <p>Sie konzentrieren sich auf Ihr Geschäft – wir kümmern uns um Design, Domain, Sicherheit und alle Änderungswünsche.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PORTFOLIO / DESIGN-BEISPIELE -->
-    <section id="beispiele">
-        <div class="container">
-            <div class="section-header">
-                <h2>Design-Konzepte von bylot<span>.</span></h2>
-                <p>So modern und verkaufsstark kann auch Ihr Unternehmen im Internet auftreten.</p>
-            </div>
-
-            <div class="grid-3">
-                <!-- Beispiel 1: Café -->
-                <div class="card">
-                    <div class="mockup-preview mockup-cafe">
-                        <div class="browser-dots"><span></span><span></span><span></span></div>
-                        <div>
-                            <div class="mockup-title">Rösterei & Café Mitte</div>
-                            <small style="color:#d6d3d1;">Digitale Speisekarte & Standort</small>
+            <div class="bento">
+                <div class="bento-card span-7 reveal">
+                    <div class="svg-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </div>
+                    <h3>Sichtbarkeit bei lokalen Google-Suchen</h3>
+                    <p>Wenn Kunden in Ihrem Bezirk nach „Café in der Nähe“ oder „Bester Friseur“ suchen, sorgt unsere saubere Struktur dafür, dass Ihr Geschäft sofort überzeugt.</p>
+                    <div class="google-mock">
+                        <div class="g-bar"><span>🔍 Beste Cafés & Studios Berlin</span><span>Platz #1</span></div>
+                        <div class="g-result">
+                            <div>
+                                <strong style="font-size:0.92rem;">Ihr Unternehmen — Offizielle Website</strong>
+                                <div style="font-size:0.78rem; color:#8e929f;">Speisekarte • Öffnungszeiten • Direktkontakt</div>
+                            </div>
+                            <div class="stars">★★★★★ 4.9</div>
                         </div>
                     </div>
-                    <span class="tag">Gastronomie & Café</span>
-                    <h3>Modernes Café-Design</h3>
-                    <p>Warme Farben, digitale Getränkekarte per Klick und direkte Google-Maps-Wegbeschreibung für neue Gäste.</p>
                 </div>
 
-                <!-- Beispiel 2: Barbershop / Salon -->
-                <div class="card">
-                    <div class="mockup-preview mockup-barber">
-                        <div class="browser-dots"><span></span><span></span><span></span></div>
-                        <div>
-                            <div class="mockup-title">KING'S BARBER BERLIN</div>
-                            <small style="color:#9ca3af;">Preisliste & WhatsApp-Termin</small>
-                        </div>
-                    </div>
-                    <span class="tag">Friseur & Beauty</span>
-                    <h3>Barbershop & Studio</h3>
-                    <p>Edler Dark-Look mit klarer Preisübersicht und direktem Button zur Terminbuchung per Telefon oder WhatsApp.</p>
-                </div>
-
-                <!-- Beispiel 3: Restaurant / Laden -->
-                <div class="card">
-                    <div class="mockup-preview mockup-resto">
-                        <div class="browser-dots"><span></span><span></span><span></span></div>
-                        <div>
-                            <div class="mockup-title">Trattoria Verde</div>
-                            <small style="color:#a7f3d0;">Tischreservierung & Galerie</small>
-                        </div>
-                    </div>
-                    <span class="tag">Restaurant & Einzelhandel</span>
-                    <h3>Restaurant & Lokal</h3>
-                    <p>Hochwertige Bildergalerie, Mittagsmenü und schnelle Tischreservierung ohne teure Plattform-Gebühren.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ABLAUF IN 3 SCHRITTEN -->
-    <section id="ablauf">
-        <div class="container">
-            <div class="section-header">
-                <h2>In 3 einfachen Schritten online</h2>
-                <p>Kein Fachchinesisch, keine endlosen Meetings. So einfach läuft die Zusammenarbeit mit bylot.</p>
-            </div>
-
-            <div class="grid-3">
-                <div class="card">
-                    <div class="step-number">01</div>
-                    <h3>Kurzes Gespräch (15 Min.)</h3>
-                    <p>Wir besprechen kurz Ihre Wünsche, Farben, Preise und Fotos – gerne direkt bei Ihnen vor Ort im Laden oder am Telefon.</p>
-                </div>
-                <div class="card">
-                    <div class="step-number">02</div>
-                    <h3>Wir bauen Ihre Website</h3>
-                    <p>Innerhalb weniger Tage gestalten wir Ihren ersten Entwurf. Sie schauen drüber und wir passen alles an, bis Sie 100 % begeistert sind.</p>
-                </div>
-                <div class="card">
-                    <div class="step-number">03</div>
-                    <h3>Livegang & Zurücklehnen</h3>
-                    <p>Wir schalten Ihre Seite unter Ihrer eigenen Wunsch-Adresse (.de) live und kümmern uns auf Wunsch dauerhaft um alles Weitere.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PREISE & PAKETE -->
-    <section id="preise">
-        <div class="container">
-            <div class="section-header">
-                <h2>Transparente Festpreise</h2>
-                <p>Keine versteckten Kosten. Investieren Sie einmalig in einen Auftritt, der jahrelang Kunden bringt.</p>
-            </div>
-
-            <div class="grid-3">
-                <!-- Paket 1: Starter -->
-                <div class="card pricing-card">
-                    <div>
-                        <h3>Starter Website</h3>
-                        <p>Perfekt für Cafés, Imbisse, Friseure & kleine Läden.</p>
-                        <div class="price">499 € <span>einmalig</span></div>
-                        <ul class="feature-list">
-                            <li>Individuelles, modernes Webdesign</li>
-                            <li>100 % optimiert für Smartphones</li>
-                            <li>Speisekarte / Preisliste inklusive</li>
-                            <li>Öffnungszeiten & Kontakt-Buttons</li>
-                            <li>Impressum & Datenschutz-Einbindung</li>
-                            <li>Fertigstellung in ca. 7 Tagen</li>
-                        </ul>
-                    </div>
-                    <a href="#kontakt" class="btn btn-outline" style="text-align:center;">Starter anfragen</a>
-                </div>
-
-                <!-- Paket 2: Sorglos Abo (Bestseller) -->
-                <div class="card pricing-card popular">
-                    <div class="popular-badge">BELIEBTESTE KOMBI</div>
-                    <div>
-                        <h3>Rundum-Sorglos Betreuung</h3>
-                        <p>Ideal als Ergänzung: Wir verwalten alles dauerhaft für Sie.</p>
-                        <div class="price">49 € <span>/ Monat</span></div>
-                        <ul class="feature-list">
-                            <li>Eigene .de Wunsch-Domain inklusive</li>
-                            <li>Schnelles & sicheres Hosting inklusive</li>
-                            <li>Änderungen (Preise, Texte, Bilder) jederzeit kostenlos per WhatsApp</li>
-                            <li>Umsetzung innerhalb von 24 Stunden</li>
-                            <li>Persönlicher Ansprechpartner</li>
-                            <li>Monatlich flexibel kündbar</li>
-                        </ul>
-                    </div>
-                    <a href="#kontakt" class="btn btn-primary" style="text-align:center;">Jetzt Beratung sichern</a>
-                </div>
-
-                <!-- Paket 3: Business Pro (Preis-Anker) -->
-                <div class="card pricing-card">
-                    <div>
-                        <h3>Business Pro</h3>
-                        <p>Für größere Unternehmen, Praxen & Dienstleister.</p>
-                        <div class="price">999 € <span>einmalig</span></div>
-                        <ul class="feature-list">
-                            <li>Mehrseitige Premium-Website (bis 5 Seiten)</li>
-                            <li>Online-Terminbuchung / Reservierung</li>
-                            <li>Erweiterte Google-SEO Optimierung</li>
-                            <li>Professionelle Text-Erstellung</li>
-                            <li>WhatsApp-Direktchat Integration</li>
-                            <li>Express-Umsetzung möglich</li>
-                        </ul>
-                    </div>
-                    <a href="#kontakt" class="btn btn-outline" style="text-align:center;">Business Pro anfragen</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- HÄUFIGE FRAGEN (FAQ) -->
-    <section>
-        <div class="container">
-            <div class="section-header">
-                <h2>Häufig gestellte Fragen</h2>
-            </div>
-
-            <div class="faq-box">
-                <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFaq(this)">
-                        Muss ich mich selbst um Technik kümmern? <span>+</span>
-                    </button>
-                    <div class="faq-answer">
-                        Nein, überhaupt nicht! Mit unserem Rundum-Sorglos-Paket (49 €/Monat) übernehmen wir Domain, Technik und alle Änderungen. Wenn Sie neue Preise haben, reicht eine kurze Nachricht per WhatsApp.
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFaq(this)">
-                        Gehört die Website nach dem Kauf mir? <span>+</span>
-                    </button>
-                    <div class="faq-answer">
-                        Ja, zu 100 %. Nach der einmaligen Zahlung gehört Ihre Website vollständig Ihnen – ohne Knebelverträge.
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFaq(this)">
-                        Was, wenn mir der Entwurf nicht gefällt? <span>+</span>
-                    </button>
-                    <div class="faq-answer">
-                        Wir zeigen Ihnen vorab ein unverbindliches Design-Konzept und passen Farben, Schriften und Bilder so lange an, bis Sie rundum zufrieden sind.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- KONTAKT BEREICH -->
-    <section id="kontakt">
-        <div class="container">
-            <div class="cta-box">
-                <h2>Bereit für mehr Kunden mit <span class="gradient-text">bylot.</span>?</h2>
-                <p>Schreiben Sie uns kurz per E-Mail oder WhatsApp. Wir erstellen Ihnen unverbindlich eine erste Idee für Ihr Unternehmen!</p>
-                
-                <!-- HIER KANNST DU SPÄTER DEINE ECHTE E-MAIL UND NUMMER EINTRAGEN -->
-                <div class="hero-buttons">
-                    <a href="mailto:kontakt@bylot.de?subject=Anfrage%20Website" class="btn btn-primary">✉️ kontakt@bylot.de</a>
-                    <a href="tel:+4915100000000" class="btn btn-outline">📞 Jetzt anrufen / WhatsApp</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <div class="container footer-inner">
-            <div>
-                <strong>bylot.</strong> – Webdesign Agentur Berlin &copy; 2025. Alle Rechte vorbehalten.
-            </div>
-            <div class="footer-links">
-                <a href="javascript:void(0)" onclick="openModal('impressumModal')">Impressum</a>
-                <a href="javascript:void(0)" onclick="openModal('datenschutzModal')">Datenschutz</a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- IMPRESSUM POPUP (PLATZHALTER FÜR SPÄTER) -->
-    <div class="modal" id="impressumModal">
-        <div class="modal-content">
-            <button class="close-modal" onclick="closeModal('impressumModal')">&times;</button>
-            <h2>Impressum</h2><br>
-            <p><strong>Angaben gemäß § 5 DDG:</strong><br>
-            <!-- HIER DEINEN ECHTEN NAMEN & ADRESSE EINTRAGEN, SOBALD DU GEWERBE HAST -->
-            bylot Webdesign<br>
-            Dein Vor- und Nachname<br>
-            Musterstraße 1<br>
-            10115 Berlin</p><br>
-            <p><strong>Kontakt:</strong><br>
-            E-Mail: kontakt@bylot.de<br>
-            Telefon: +49 (0) 151 0000000</p>
-        </div>
-    </div>
-
-    <!-- DATENSCHUTZ POPUP (PLATZHALTER) -->
-    <div class="modal" id="datenschutzModal">
-        <div class="modal-content">
-            <button class="close-modal" onclick="closeModal('datenschutzModal')">&times;</button>
-            <h2>Datenschutzerklärung</h2><br>
-            <p>Diese Website nutzt keine Tracking-Cookies und lädt keine externen Schriftarten von US-Servern. Beim Aufruf werden lediglich technisch notwendige Server-Logfiles durch den Hosting-Anbieter verarbeitet, um die Sicherheit und Auslieferung der Website zu gewährleisten.</p><br>
-            <p><em>Hinweis: Vor dem ersten offiziellen Verkauf einfach kostenlos mit dem Generator von eRecht24 vervollständigen.</em></p>
-        </div>
-    </div>
-
-    <script>
-        // Mobiles Menü öffnen/schließen
-        function toggleMenu() {
-            document.getElementById('navLinks').classList.toggle('open');
-        }
-
-        // FAQ Aufklappen
-        function toggleFaq(button) {
-            const item = button.parentElement;
-            item.classList.toggle('active');
-        }
-
-        // Impressum / Datenschutz Fenster öffnen & schließen
-        function openModal(id) {
-            document.getElementById(id).style.display = 'flex';
-        }
-        function closeModal(id) {
-            document.getElementById(id).style.display = 'none';
-        }
-    </script>
-</body>
-</html>
+                <div class="bento-card span-5 reveal delay-1">
+                    <div class="svg-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" 
